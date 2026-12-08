@@ -1,0 +1,207 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f5f1ea;
+  color: #3a2e25;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: #4b2e1f;
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  flex-wrap: wrap;
+}
+
+.topbar .brand {
+  font-weight: 700;
+  margin-right: auto;
+}
+
+.topbar nav a {
+  color: #f1e4d4;
+  text-decoration: none;
+  margin-right: 1rem;
+  font-size: 0.95rem;
+}
+
+.topbar nav a:hover {
+  text-decoration: underline;
+}
+
+.topbar .usuario {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.topbar button {
+  background: #a85c32;
+  color: #fff;
+  border: none;
+  padding: 0.35rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+main {
+  max-width: 1000px;
+  margin: 1.5rem auto;
+  padding: 0 1.5rem 3rem;
+}
+
+h1 {
+  font-size: 1.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.db-tag {
+  display: inline-block;
+  font-family: Consolas, monospace;
+  font-size: 0.8rem;
+  background: #2d2118;
+  color: #e9d9c3;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  margin-bottom: 1.25rem;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #e3d8c7;
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+label {
+  display: block;
+  font-size: 0.9rem;
+  margin: 0.6rem 0 0.25rem;
+}
+
+input, select {
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #cbb89f;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+form .fila {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+form .fila > div {
+  flex: 1;
+  min-width: 160px;
+}
+
+button.accion {
+  margin-top: 1rem;
+  background: #6b4226;
+  color: #fff;
+  border: none;
+  padding: 0.55rem 1.2rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+button.accion:hover {
+  background: #532f18;
+}
+
+button.secundario {
+  background: #8a8171;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.tabla-scroll {
+  overflow-x: auto;
+}
+
+.sel-estado {
+  width: auto;
+  min-width: 9.5rem;
+}
+
+th, td {
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid #e3d8c7;
+  text-align: left;
+}
+
+th {
+  background: #efe6d8;
+}
+
+tbody tr:nth-child(even) {
+  background: #faf6ef;
+}
+
+.mensaje {
+  padding: 0.6rem 0.9rem;
+  border-radius: 4px;
+  margin: 0.75rem 0;
+  font-size: 0.9rem;
+}
+
+.mensaje.ok {
+  background: #e3f2e1;
+  color: #2a5c23;
+  border: 1px solid #bfe0ba;
+}
+
+.mensaje.error {
+  background: #fbe4e1;
+  color: #8a2a1f;
+  border: 1px solid #f0bdb4;
+}
+
+.oculto {
+  display: none;
+}
+
+.login-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-caja {
+  background: #fff;
+  border: 1px solid #e3d8c7;
+  border-radius: 8px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 340px;
+}
+
+.login-caja h1 {
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.etiquetas span {
+  display: inline-block;
+  background: #efe6d8;
+  border-radius: 12px;
+  padding: 0.1rem 0.6rem;
+  margin: 0 0.25rem 0.25rem 0;
+  font-size: 0.8rem;
+}

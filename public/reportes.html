@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte de costos - Panadería Puerto Montt</title>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Panadería Puerto Montt</div>
+    <nav>
+      <a href="indicadores.html">Indicadores</a>
+      <a href="ventas.html">Ventas</a>
+      <a href="produccion.html">Producción</a>
+      <a href="reportes.html">Reporte</a>
+      <a href="auditoria.html">Auditoría</a>
+      <a href="encargos.html">Encargos</a>
+    </nav>
+    <div class="usuario">
+      <span data-usuario></span>
+      <button id="btn-logout">Salir</button>
+    </div>
+  </header>
+
+  <main>
+    <h1>Reporte de costo por producto</h1>
+    <p class="db-tag oculto">Oracle: sp_reporte_costo_producto (cursor con parámetro, RECORD, VARRAY, SYS_REFCURSOR)</p>
+
+    <div class="panel">
+      <label for="categoria">Filtrar por categoría</label>
+      <select id="categoria">
+        <option value="">Todas las categorías</option>
+      </select>
+    </div>
+
+    <div class="panel">
+      <table>
+        <thead>
+          <tr>
+            <th>Producto</th><th>Categoría</th><th>Insumos</th>
+            <th>Costo insumos</th><th>Precio venta</th><th>Margen</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-reporte"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="js/db-tag.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/reportes.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ventas - Panadería Puerto Montt</title>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Panadería Puerto Montt</div>
+    <nav>
+      <a href="indicadores.html">Indicadores</a>
+      <a href="ventas.html">Ventas</a>
+      <a href="produccion.html">Producción</a>
+      <a href="reportes.html">Reporte</a>
+      <a href="auditoria.html">Auditoría</a>
+      <a href="encargos.html">Encargos</a>
+    </nav>
+    <div class="usuario">
+      <span data-usuario></span>
+      <button id="btn-logout">Salir</button>
+    </div>
+  </header>
+
+  <main>
+    <h1>Registrar venta</h1>
+    <p class="db-tag oculto">Oracle: pkg_panaderia.sp_vender_producto + trg_subtotal_detalle + trg_log_venta</p>
+
+    <div class="panel">
+      <form id="form-venta">
+        <div class="fila">
+          <div>
+            <label for="producto">Producto</label>
+            <select id="producto" required></select>
+          </div>
+          <div>
+            <label for="cantidad">Cantidad</label>
+            <input type="number" id="cantidad" min="1" required>
+          </div>
+        </div>
+        <div class="fila">
+          <div>
+            <label for="empleado">Vendedor</label>
+            <select id="empleado" required></select>
+          </div>
+          <div>
+            <label for="cliente">ID cliente (opcional, 20 = cliente boleta)</label>
+            <input type="number" id="cliente" placeholder="20">
+          </div>
+        </div>
+        <button type="submit" class="accion">Vender</button>
+      </form>
+      <div id="mensaje" class="mensaje oculto"></div>
+    </div>
+
+    <div class="panel oculto" id="panel-resultado">
+      <h2>Resultado de la venta</h2>
+      <p>Stock antes: <strong id="stock-antes"></strong> &nbsp;→&nbsp; Stock después: <strong id="stock-despues"></strong></p>
+      <table>
+        <thead>
+          <tr><th>ID venta</th><th>Total</th><th>Estado</th><th>Cantidad</th><th>Precio unitario</th><th>Subtotal</th></tr>
+        </thead>
+        <tbody id="fila-venta"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="js/db-tag.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/ventas.js"></script>
+</body>
+</html>

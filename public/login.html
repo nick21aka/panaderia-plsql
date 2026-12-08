@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Panadería Puerto Montt - Ingreso</title>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-caja">
+      <h1>Panadería Puerto Montt</h1>
+      <p class="db-tag oculto" style="display:block; text-align:center;">Oracle: tabla usuario + trg_bloquear_usuario</p>
+
+      <form id="form-login" autocomplete="off">
+        <label for="usuario">Usuario</label>
+        <input type="text" id="usuario" name="usuario" autocomplete="off" required>
+
+        <label for="clave">Clave</label>
+        <input type="password" id="clave" name="clave" autocomplete="off" required>
+
+        <button type="submit" class="accion" style="width:100%;">Ingresar</button>
+      </form>
+
+      <div id="mensaje" class="mensaje oculto"></div>
+    </div>
+  </div>
+
+  <script src="js/db-tag.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Indicadores - Panadería Puerto Montt</title>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Panadería Puerto Montt</div>
+    <nav>
+      <a href="indicadores.html">Indicadores</a>
+      <a href="ventas.html">Ventas</a>
+      <a href="produccion.html">Producción</a>
+      <a href="reportes.html">Reporte</a>
+      <a href="auditoria.html">Auditoría</a>
+      <a href="encargos.html">Encargos</a>
+    </nav>
+    <div class="usuario">
+      <span data-usuario></span>
+      <button id="btn-logout">Salir</button>
+    </div>
+  </header>
+
+  <main>
+    <h1>Panel de indicadores</h1>
+    <p class="db-tag oculto">Oracle: pkg_panaderia.fn_total_vendido + fn_costo_producto + fn_insumos_bajo_minimo</p>
+
+    <div class="panel">
+      <p><strong>Insumos bajo el mínimo:</strong> <span id="insumos-criticos">-</span></p>
+      <table id="tabla-criticos-wrap" class="oculto">
+        <thead><tr><th>Insumo</th><th>Stock actual</th><th>Stock mínimo</th></tr></thead>
+        <tbody id="tabla-criticos"></tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <table>
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Precio</th>
+            <th>Stock actual</th>
+            <th>Unidades vendidas</th>
+            <th>Costo insumos</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-indicadores"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="js/db-tag.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/indicadores.js"></script>
+</body>
+</html>

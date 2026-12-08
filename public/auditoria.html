@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Auditoría - Panadería Puerto Montt</title>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Panadería Puerto Montt</div>
+    <nav>
+      <a href="indicadores.html">Indicadores</a>
+      <a href="ventas.html">Ventas</a>
+      <a href="produccion.html">Producción</a>
+      <a href="reportes.html">Reporte</a>
+      <a href="auditoria.html">Auditoría</a>
+      <a href="encargos.html">Encargos</a>
+    </nav>
+    <div class="usuario">
+      <span data-usuario></span>
+      <button id="btn-logout">Salir</button>
+    </div>
+  </header>
+
+  <main>
+    <h1>Auditoría de operaciones</h1>
+    <p class="db-tag oculto">Oracle: tabla log_operacion (la alimenta trg_log_venta, trigger de sentencia sobre venta)</p>
+
+    <div class="panel">
+      <button id="btn-recargar" class="accion secundario">Recargar</button>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Tabla</th><th>Operación</th><th>Usuario</th><th>Fecha</th><th>Detalle</th></tr>
+        </thead>
+        <tbody id="tabla-log"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="js/db-tag.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/auditoria.js"></script>
+</body>
+</html>

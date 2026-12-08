@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Encargos - Panadería Puerto Montt</title>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Panadería Puerto Montt</div>
+    <nav>
+      <a href="indicadores.html">Indicadores</a>
+      <a href="ventas.html">Ventas</a>
+      <a href="produccion.html">Producción</a>
+      <a href="reportes.html">Reporte</a>
+      <a href="auditoria.html">Auditoría</a>
+      <a href="encargos.html">Encargos</a>
+    </nav>
+    <div class="usuario">
+      <span data-usuario></span>
+      <button id="btn-logout">Salir</button>
+    </div>
+  </header>
+
+  <main>
+    <h1>Encargos</h1>
+    <p class="db-tag oculto">MongoDB: encargos.find / insertOne / updateOne / updateMany / deleteOne / deleteMany</p>
+
+    <div class="panel">
+      <h2>Buscar</h2>
+      <form id="form-filtro">
+        <div class="fila">
+          <div>
+            <label for="f-estado">Estado</label>
+            <select id="f-estado">
+              <option value="">Todos</option>
+              <option value="pendiente">Pendiente</option>
+              <option value="en_produccion">En producción</option>
+              <option value="listo">Listo</option>
+              <option value="entregado">Entregado</option>
+              <option value="cancelado">Cancelado</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-etiqueta">Etiqueta</label>
+            <input type="text" id="f-etiqueta" placeholder="ej: urgente">
+          </div>
+          <div>
+            <label for="f-comuna">Comuna</label>
+            <input type="text" id="f-comuna" placeholder="ej: Puerto Montt">
+          </div>
+        </div>
+        <button type="submit" class="accion">Buscar</button>
+      </form>
+      <div id="mensaje-filtro" class="mensaje oculto"></div>
+    </div>
+
+    <div class="panel">
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th><th>Cliente</th><th>Comuna</th><th>Productos</th><th>Estado</th>
+              <th>Total</th><th>Pagado</th><th>Etiquetas</th><th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-encargos"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Nuevo encargo</h2>
+      <form id="form-nuevo">
+        <div class="fila">
+          <div><label for="n-codigo">Código</label><input type="text" id="n-codigo" required></div>
+          <div><label for="n-estado">Estado</label>
+            <select id="n-estado">
+              <option value="pendiente">Pendiente</option>
+              <option value="en_produccion">En producción</option>
+              <option value="listo">Listo</option>
+            </select>
+          </div>
+          <div><label for="n-etiquetas">Etiquetas (separadas por coma)</label><input type="text" id="n-etiquetas" placeholder="urgente, despacho"></div>
+        </div>
+        <div class="fila">
+          <div><label for="n-cliente">Nombre cliente</label><input type="text" id="n-cliente" required></div>
+          <div><label for="n-telefono">Teléfono</label><input type="text" id="n-telefono"></div>
+          <div><label for="n-comuna">Comuna</label><input type="text" id="n-comuna" required></div>
+        </div>
+        <div class="fila">
+          <div><label for="n-producto">Producto</label><input type="text" id="n-producto" required></div>
+          <div><label for="n-cantidad">Cantidad</label><input type="number" id="n-cantidad" min="1" required></div>
+          <div><label for="n-precio">Precio unitario</label><input type="number" id="n-precio" min="0" required></div>
+        </div>
+        <button type="submit" class="accion">Crear encargo</button>
+      </form>
+      <div id="mensaje-nuevo" class="mensaje oculto"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Acciones masivas</h2>
+      <button id="btn-entregar-listos" class="accion">Entregar todos los encargos listos</button>
+      <button id="btn-borrar-cancelados" class="accion secundario">Eliminar encargos cancelados</button>
+      <div id="mensaje-masivo" class="mensaje oculto"></div>
+    </div>
+  </main>
+
+  <script src="js/db-tag.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/encargos.js"></script>
+</body>
+</html>

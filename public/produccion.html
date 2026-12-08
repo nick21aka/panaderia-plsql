@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Producción - Panadería Puerto Montt</title>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Panadería Puerto Montt</div>
+    <nav>
+      <a href="indicadores.html">Indicadores</a>
+      <a href="ventas.html">Ventas</a>
+      <a href="produccion.html">Producción</a>
+      <a href="reportes.html">Reporte</a>
+      <a href="auditoria.html">Auditoría</a>
+      <a href="encargos.html">Encargos</a>
+    </nav>
+    <div class="usuario">
+      <span data-usuario></span>
+      <button id="btn-logout">Salir</button>
+    </div>
+  </header>
+
+  <main>
+    <h1>Registrar producción</h1>
+    <p class="db-tag oculto">Oracle: pkg_panaderia.sp_registrar_produccion + trg_alerta_stock_insumo</p>
+
+    <div class="panel">
+      <form id="form-produccion">
+        <div class="fila">
+          <div>
+            <label for="producto">Producto</label>
+            <select id="producto" required></select>
+          </div>
+          <div>
+            <label for="cantidad">Cantidad a producir</label>
+            <input type="number" id="cantidad" min="1" required>
+          </div>
+          <div>
+            <label for="empleado">Panadero / pastelero</label>
+            <select id="empleado" required></select>
+          </div>
+        </div>
+        <button type="submit" class="accion">Registrar producción</button>
+      </form>
+      <div id="mensaje" class="mensaje oculto"></div>
+    </div>
+
+    <div class="panel oculto" id="panel-insumos">
+      <h2>Insumos de la receta</h2>
+      <table>
+        <thead><tr><th>Insumo</th><th>Stock antes</th><th>Stock después</th><th>Mínimo</th></tr></thead>
+        <tbody id="tabla-insumos"></tbody>
+      </table>
+    </div>
+
+    <div class="panel oculto" id="panel-alertas">
+      <h2>Alertas de stock</h2>
+      <table>
+        <thead><tr><th>Fecha</th><th>Mensaje</th></tr></thead>
+        <tbody id="tabla-alertas"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="js/db-tag.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/produccion.js"></script>
+</body>
+</html>
